@@ -1,0 +1,121 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #181818;
+    color: white;
+}
+
+/* Main*/
+main {
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 0;
+    text-align: center;
+}
+
+
+#game { /*container*/
+    background-color: #252525;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+/*bild */
+#hangman {
+    margin-bottom: 20px;
+}
+
+#hangmanImage {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+}
+
+#wordDisplay {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    margin: 30px 0;
+}
+
+#attempts {
+    font-size: 18px;
+}
+
+#message {
+    font-size: 18px;
+    margin: 20px 0;
+}
+
+#alphabet {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 25px 0;
+}
+
+#alphabet button {
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    background-color: #444;
+    color: white;
+    cursor: pointer;
+}
+
+#alphabet button:hover {
+    background-color: #666;
+}
+
+#restartButton {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #b83232;
+    color: white;
+    cursor: pointer;
+}
+
+#restartButton:hover {
+    background-color: #d44444;
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+    #game {
+        padding: 20px 12px;
+    }
+
+    #wordDisplay {
+        font-size: 24px;
+        letter-spacing: 4px;
+    }
+
+    #alphabet {
+        gap: 6px;
+    }
+
+    #alphabet button {
+        width: 36px;
+        height: 36px;
+    }
+    
+    #alphabet button:disabled {
+    background-color: #222;
+    color: #777;
+    cursor: not-allowed;
+}
+
+}
