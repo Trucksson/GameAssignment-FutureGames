@@ -9,33 +9,21 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-
     <main>
         <h1>Hangman</h1>
 
         <section id="game">
-
-            <div id="hangman">
-
-                <img id="hangman
+            <div>
+                <img id="lossImage" src="images/sad-mouse-sad.png" alt="Game Over" hidden>
+                <img id="winImage" src="images/smiling-rat-happy.png" alt="You Win" hidden>
             </div>
 
-            <div id="wordDisplay">
-                _ _ _ _ _ _
-            </div><!--Display änsålänge-->
-
-            <p id="attempts">Remaining attempts: 6</p>
-
-            <div id="alphabet">
-                <!---->
-            </div>
-
+            <div id="wordDisplay"></div>
+            <p id="attempts">No letters matched: none (0 of 6)</p>
+            <div id="alphabet"></div>
             <p id="message">Guess a letter to begin!</p>
-                
-            <button id="RestartButton">Restart Game</button>
-
+            <button id="restartButton">Restart Game</button>
         </section>
     </main>
-
 </body>
 </html>

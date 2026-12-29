@@ -1,10 +1,10 @@
 const words = [
-    "javascript",
-    "computer",
-    "keyboard",
-    "internet",
-    "programming",
-    "website"
+    "rat",
+    "mouse",
+    "rodent",
+    "cheese",
+    "mousetrap",
+    "chinchilla"
 ];
 
 const wordDisplay = document.getElementById("wordDisplay");
@@ -12,32 +12,41 @@ const attemptsDisplay = document.getElementById("attempts");
 const alphabet = document.getElementById("alphabet");
 const message = document.getElementById("message");
 const restartButton = document.getElementById("restartButton");
+const lossImage = document.getElementById("lossImage");
+const winImage = document.getElementById("winImage");
 
 let selectedWord;
 let guessedLetters;
-let remainingAttempts;
-let gameOver;
+let incorrectGuesses;
+let gameFinished;
 
 function startGame() {
     selectedWord = words[Math.floor(Math.random() * words.length)];
     guessedLetters = [];
-    remainingAttempts = 6;
-    gameOver = false;
+    incorrectGuesses = 0;
+    gameFinished = false;
+
+    lossImage.hidden = true;
+    winImage.hidden = true;
 
     message.textContent = "Guess a letter to begin!";
-    createAlphabet();
+
+    createLetterButtons();
     updateDisplay();
 }
 
-function createAlphabet() {
+function createLetterButtons() {
     alphabet.innerHTML = "";
 
-    for (let letterCode = 97; letterCode <= 122; letterCode++) {
-        const letter = String.fromCharCode(letterCode);
+    for (let number = 97; number <= 122; number++) {
+        const letter = String.fromCharCode(number);
         const button = document.createElement("button");
 
         button.textContent = letter;
-        button.addEventListener("click", () => guessLetter(letter, button));
+
+        button.addEventListener("click", function () {
+            guessLetter(letter, button);
+        });
 
         alphabet.appendChild(button);
     }
@@ -46,16 +55,24 @@ function createAlphabet() {
 function updateDisplay() {
     const displayedWord = selectedWord
         .split("")
-        .map(letter => guessedLetters.includes(letter) ? letter : "_")
+        .map(function (letter) {
+            if (guessedLetters.includes(letter)) {
+                return letter;
+            }
+
+            return "_";
+        })
         .join(" ");
 
     wordDisplay.textContent = displayedWord;
     attemptsDisplay.textContent =
-        `Remaining attempts: ${remainingAttempts}`;
+        `Incorrect guesses: ${incorrectGuesses} of 6`;
 }
 
 function guessLetter(letter, button) {
-    if (gameOver) return;
+    if (gameFinished) {
+        return;
+    }
 
     button.disabled = true;
 
@@ -63,27 +80,47 @@ function guessLetter(letter, button) {
         guessedLetters.push(letter);
         message.textContent = "Correct guess!";
     } else {
-        remainingAttempts--;
+        incorrectGuesses++;
         message.textContent = "Incorrect guess!";
     }
 
     updateDisplay();
-    checkGameStatus();
+    checkGameResult();
 }
 
-function checkGameStatus() {
-    const wordCompleted = selectedWord
+function checkGameResult() {
+    const playerWon = selectedWord
         .split("")
-        .every(letter => guessedLetters.includes(letter));
+        .every(function (letter) {
+            return guessedLetters.includes(letter);
+        });
 
-    if (wordCompleted) {
-        message.textContent = `You won! The word was "${selectedWord}".`;
-        gameOver = true;
-    } else if (remainingAttempts === 0) {
+    if (playerWon) {
+        message.textContent =
+            `You won! The word was "${selectedWord}".`;
+
+        winImage.hidden = false;
+        gameFinished = true;
+        disableLetterButtons();
+
+    } else if (incorrectGuesses === 6) {
         wordDisplay.textContent = selectedWord.split("").join(" ");
-        message.textContent = `Game over! The word was "${selectedWord}".`;
-        gameOver = true;
+
+        message.textContent =
+            `You lost! The word was "${selectedWord}".`;
+
+        lossImage.hidden = false;
+        gameFinished = true;
+        disableLetterButtons();
     }
+}
+
+function disableLetterButtons() {
+    const letterButtons = alphabet.querySelectorAll("button");
+
+    letterButtons.forEach(function (button) {
+        button.disabled = true;
+    });
 }
 
 restartButton.addEventListener("click", startGame);
